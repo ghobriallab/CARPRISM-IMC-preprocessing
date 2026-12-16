@@ -1,0 +1,12 @@
+# never commit data
+*.tif
+*.tiff
+*.h5ad
+*.npz
+*.pkl
+*.mcd
+*.csv
+!study_samples.example.csv
+.ipynb_checkpoints/
+__pycache__/
+.DS_Store

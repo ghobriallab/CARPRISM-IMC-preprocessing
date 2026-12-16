@@ -1,0 +1,5 @@
+sample_id,cohort,patient_id,timepoint,product
+CARP_001_BL2_ROI1,CARPRISM,CARP_001,BL2,cil
+CARP_001_mo1_ROI1,CARPRISM,CARP_001,mo1,cil
+RRMM_cil001_Pre_ROI1,RRMM,RRMM_cil001,Pre,cil
+RRMM_ide001_mo1_ROI1,RRMM,RRMM_ide001,mo1,ide
