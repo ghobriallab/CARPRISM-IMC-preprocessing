@@ -105,5 +105,5 @@ One row per cell.
 | `lineage` | PC, CD4, CD8, Mye, Mac, ec, mk, other |
 | `ph` | Granular phenotype (e.g. `CD8_Tem`, `MacM2`, `Mono14`, `cDC`) |
 | `cn_id` | Cellular neighbourhood (spatial LDA, K = 8): 1 CN1_Mac, 2 CN2_MyeMac, 3 CN3_Tcell, 4 CN4_Other, 5 CN5_OtherMac, 6 CN6_EC, 7 CN7_Mye, 8 CN8_PC |
-| `HLADR_pos`, `Ki67_pos` | Marker positivity |
+| `HLADR_pos`, `Ki67_pos`, `pSTAT1_pos`, `PDL1_pos` | Marker positivity (per-cohort thresholds on `.X`) |
 | `CD45` … `ICSK2` | Per-cell expression (h5ad `.X`). Markers absent from a cohort's panel are `NA` (CD61 and collagen in RRMM). |
