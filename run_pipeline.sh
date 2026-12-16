@@ -6,7 +6,7 @@
 #   B. singlecell_object_assembly.ipynb  -> section "CAR-PRISM: Import"   (writes import-immunotherapy_cohort.h5ad)
 #   C. step 08 below (PhenoGraph, CAR-PRISM)                           (writes import-immunotherapy_cohort-obs.csv)
 #   D. singlecell_object_assembly.ipynb  -> remaining sections up to and including "Final per-cell data export"
-#   E. step 09 (spatial-LDA cellular neighbourhoods)                    (writes output_data/cell_topics.csv)
+#   E. steps 09-10 (spatial-LDA cellular neighbourhoods)                (writes output_data/cell_topics.csv)
 #   F. singlecell_object_assembly.ipynb  -> last section                (writes imc_percell_data.csv + final masks)
 set -e
 
@@ -120,8 +120,11 @@ docker run --rm --user root \
 
 # ---- D: run the notebook up to and including "Final per-cell data export" (writes cell_df.csv) ------
 
-# ---- 09: spatial-LDA cellular neighbourhoods (CN; K = 8 used downstream) ---------------------------
+# ---- 09: spatial-LDA cellular neighbourhoods: K sweep (3-11) on a 5% subsample ----------------------
 # Needs the spatial_lda package (https://github.com/calico/spatial_lda).
 IMC_DATA_ROOT="$DATA_ROOT" python -u "$SCRIPTS"09-Spatial_LDA_CN.py
+
+# ---- 10: final CNs: K = 8 re-run on a 25% subsample (seed 1) + stability vs step 09 -> CN_k8_final ---
+IMC_DATA_ROOT="$DATA_ROOT" python -u "$SCRIPTS"10-Spatial_LDA_CN_final.py
 
 # ---- F: run the last notebook section -> output_data/IMC/imc_percell_data.csv + final cell masks ----

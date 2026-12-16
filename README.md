@@ -71,7 +71,8 @@ Run in the order listed. `run_pipeline.sh` gives the exact commands.
 | 07 | `07-Geography_segmentation.py` | Megakaryocyte (CD61/CD31; RRMM: CD31) and endothelial (aSMA) object masks, made by Otsu thresholding of smoothed channels with size filters. | `MK_mask.tiff`, `MK_big.tiff`, `EC_mask.tiff` |
 | 08 | `08-PhenoGraph_clustering.py` | PhenoGraph (k = 30, 5% subsample, nearest-neighbour label transfer) on lineage marker sets (CAR-PRISM). | `h5ad/import-immunotherapy_cohort-obs.csv` |
 | nb | `singlecell_object_assembly.ipynb` | See the next section. | h5ads, `merged_cohort-ph_labels_full.csv`, `cell_df.csv` |
-| 09 | `09-Spatial_LDA_CN.py` | Cellular neighbourhoods by spatial LDA. Per-cell counts of 8 cell types within a 100 px radius, a K sweep (3–11), training on a 5% stratified subsample and inference on all cells. **K = 8** (`CN_k8`) gives `cn_id`. | `output_data/cell_topics.csv` |
+| 09 | `09-Spatial_LDA_CN.py` | Cellular neighbourhoods by spatial LDA. Per-cell counts of 8 cell types within a 100 px radius, a K sweep (3–11), training on a 5% stratified subsample and inference on all cells (model selection: K = 8). | `output_data/cell_topics.csv` (`CN_k3`…`CN_k9`) |
+| 10 | `10-Spatial_LDA_CN_final.py` | Final CNs: K = 8 retrained on a larger subsample (25%, seed 1) and inferred on all cells. Reports topic-signature correlation and adjusted Rand index against step 09. `cn_id = CN_k8_final + 1`. | `cell_topics.csv` (`CN_k8_final`) |
 | nb | `singlecell_object_assembly.ipynb` (last section) | Single-cell export. | `output_data/IMC/imc_percell_data.csv`, final cell masks |
 
 ### `singlecell_object_assembly.ipynb`
@@ -84,8 +85,8 @@ Run in the order listed. `run_pipeline.sh` gives the exact commands.
    - **Myeloid:** MacM1/MacM2 (CD163). cDC (HLA-DR⁺CD11c⁺CD14⁻). Mono14 (CD14⁺CD16⁻). Mono16 (CD16⁺).
 
    This writes `merged_cohort-ph_labels_full.csv`.
-5. **Final per-cell data export.** Keeps the study ROIs (`study_samples.csv`) and cells with `is_cell`, size > 10 and label ≠ qc/bone. Writes `cell_df.csv`, the input to step 09.
-6. **Single-cell object.** After step 09, writes `imc_percell_data.csv` and the final cell masks (`<cohort>/Masks/<sample_id>.ome.tiff`; mask label = `cell_id`).
+5. **Final per-cell data export.** Keeps the study ROIs (`study_samples.csv`) and cells with `is_cell`, size > 10 and label ≠ qc/bone. Writes `cell_df.csv`.
+6. **Single-cell object.** After step 10, writes `imc_percell_data.csv` and the final cell masks (`<cohort>/Masks/<sample_id>.ome.tiff`; mask label = `cell_id`).
 
 Some intermediate results are read back from checkpoint CSVs written by commented-out cells: the CAR-PRISM `pg2-linmin_ng_X`, `other_recluster` and `sample_recluster` files and the RRMM `other_recluster` file. The RRMM clustering checkpoint `cluster1-CART_cohort-obs.csv` is read back as `cluster1-CART_cohort-obs-V1.csv`. Generate or copy these before running the sections that read them. Run order matters where `run_phenograph` is redefined.
 
@@ -103,6 +104,6 @@ One row per cell.
 | `x`, `y` | Centroid in image pixels (origin top-left; 1 px = 1 µm) |
 | `lineage` | PC, CD4, CD8, Mye, Mac, ec, mk, other |
 | `ph` | Granular phenotype (e.g. `CD8_Tem`, `MacM2`, `Mono14`, `cDC`) |
-| `cn_id` | Cellular neighbourhood (spatial LDA, K = 8) |
+| `cn_id` | Cellular neighbourhood (spatial LDA, K = 8): 1 CN1_Mac, 2 CN2_MyeMac, 3 CN3_Tcell, 4 CN4_Other, 5 CN5_OtherMac, 6 CN6_EC, 7 CN7_Mye, 8 CN8_PC |
 | `HLADR_pos`, `Ki67_pos` | Marker positivity |
 | `CD45` … `ICSK2` | Per-cell expression (h5ad `.X`). Markers absent from a cohort's panel are `NA` (CD61 and collagen in RRMM). |
